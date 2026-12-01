@@ -2,6 +2,10 @@ export const siteUrl =
 	process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
 	"https://bhardwajaircon.com";
 
+/** Google Tag Manager container ID */
+export const gtmId =
+	process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-KCS4B9FS";
+
 /** AdSense client ID */
 export const adsenseClientId =
 	process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() ||

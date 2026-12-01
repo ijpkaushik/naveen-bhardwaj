@@ -8,6 +8,10 @@ import { Footer } from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import CookieConsent from "@/components/CookieConsent";
 import AdSenseScript from "@/components/AdSenseScript";
+import {
+	GoogleTagManager,
+	GoogleTagManagerNoscript,
+} from "@/components/GoogleTagManager";
 import JsonLd from "@/components/JsonLd";
 import { business } from "@/constants/business";
 import { siteUrl } from "@/constants/site";
@@ -95,6 +99,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <GoogleTagManager />
         <AdSenseScript />
       </head>
       <body
@@ -103,6 +108,7 @@ export default function RootLayout({
           fontFamily: "var(--font-body), ui-sans-serif, system-ui, sans-serif",
         }}
       >
+        <GoogleTagManagerNoscript />
         <JsonLd />
         <a
           href="#main-content"
