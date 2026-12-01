@@ -3,9 +3,9 @@ export const siteUrl =
 	"https://bhardwajaircon.com";
 
 
+/** Prefer a single GTM container (correct one for this site). */
 export const gtmIds: string[] = (
-	process.env.NEXT_PUBLIC_GTM_ID?.trim() ||
-	"GTM-KCS4B9FS,GTM-KBK9VV77"
+	process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-KBK9VV77"
 )
 	.split(",")
 	.map((id) => id.trim())

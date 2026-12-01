@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -132,6 +133,7 @@ export default function RootLayout({
           <WhatsAppFab />
           <CookieConsent />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
