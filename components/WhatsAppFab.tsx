@@ -14,6 +14,7 @@ export default function WhatsAppFab() {
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label={`WhatsApp ${business.owner}`}
+			data-analytics-location="whatsapp_fab"
 			className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition-transform hover:scale-105 hover:shadow-xl md:bottom-8 md:right-8"
 		>
 			<svg viewBox="0 0 24 24" className="h-7 w-7 fill-current" aria-hidden>

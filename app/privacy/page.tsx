@@ -39,7 +39,13 @@ export default function PrivacyPolicyPage() {
 								</li>
 								<li>
 									Basic technical data such as browser type, device, and pages
-									visited, via analytics or hosting logs if enabled.
+									visited, via Google Analytics / Tag Manager and hosting
+									analytics (for example Vercel) if enabled.
+								</li>
+								<li>
+									Interaction events such as phone, WhatsApp, email, maps, and
+									service-interest clicks, used to understand which actions lead
+									to enquiries.
 								</li>
 								<li>
 									Cookie and similar technology data used for site preferences

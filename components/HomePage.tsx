@@ -17,6 +17,7 @@ import { categorizedServices } from "@/constants/services";
 import { testimonials } from "@/constants/testimonials";
 import { serviceIconMap } from "@/components/vectors/ServiceIcons";
 import HomeGalleryTeaser from "@/components/HomeGalleryTeaser";
+import { trackCategorySelect } from "@/lib/analytics";
 import type { GalleryItem } from "@/lib/gallery";
 
 type Props = {
@@ -200,7 +201,11 @@ export default function HomePage({ galleryItems }: Props) {
 										type="button"
 										role="tab"
 										aria-selected={active}
-										onClick={() => setActiveCategoryId(category.id)}
+										data-analytics-location="home_category_tabs"
+										onClick={() => {
+											setActiveCategoryId(category.id);
+											trackCategorySelect(category.id, category.title);
+										}}
 										className={cn(
 											"flex min-w-[148px] items-center gap-3 border-l-4 px-3 py-3 text-left transition-all duration-300 lg:min-w-0",
 											active
@@ -248,6 +253,10 @@ export default function HomePage({ galleryItems }: Props) {
 									)}
 									target="_blank"
 									rel="noopener noreferrer"
+									data-analytics-location="home_category_book"
+									data-analytics-event="service_interest"
+									data-analytics-service-id={activeCategory.id}
+									data-analytics-service-name={activeCategory.title}
 									className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
 								>
 									Book this category
@@ -266,6 +275,10 @@ export default function HomePage({ galleryItems }: Props) {
 											)}
 											target="_blank"
 											rel="noopener noreferrer"
+											data-analytics-location="home_service_tile"
+											data-analytics-event="service_interest"
+											data-analytics-service-id={item.id}
+											data-analytics-service-name={item.title}
 											className={cn(
 												"group relative flex min-h-[140px] flex-col justify-between overflow-hidden bg-navy p-4 text-white transition-transform duration-300 hover:-translate-y-1 sm:min-h-[160px] sm:p-5",
 												i === 0 && activeCategory.items.length > 1

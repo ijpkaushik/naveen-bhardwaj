@@ -6,6 +6,7 @@ import { Film, ImageIcon, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { GalleryItem } from "@/lib/gallery";
 import { business } from "@/constants/business";
+import { trackGalleryOpen } from "@/lib/analytics";
 
 type Props = {
 	items: GalleryItem[];
@@ -72,7 +73,10 @@ export default function GalleryClient({ items }: Props) {
 								<button
 									key={item.url}
 									type="button"
-									onClick={() => setActive(item)}
+									onClick={() => {
+										setActive(item);
+										trackGalleryOpen(item.kind, item.url);
+									}}
 									className={cn(
 										"mb-4 block w-full break-inside-avoid overflow-hidden border border-border bg-card text-left transition-all duration-500 hover:border-primary/50",
 										mounted ? "opacity-100" : "opacity-0",

@@ -175,6 +175,7 @@ export default function Contact() {
 							href={business.mapsUrl}
 							target="_blank"
 							rel="noopener noreferrer"
+							data-analytics-location="contact_maps"
 							className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
 						>
 							Open in Google Maps

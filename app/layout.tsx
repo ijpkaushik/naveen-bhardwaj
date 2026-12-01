@@ -14,6 +14,7 @@ import {
 	GoogleTagManagerNoscript,
 } from "@/components/GoogleTagManager";
 import JsonLd from "@/components/JsonLd";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
 import { business } from "@/constants/business";
 import { siteUrl } from "@/constants/site";
 
@@ -132,6 +133,7 @@ export default function RootLayout({
           </div>
           <WhatsAppFab />
           <CookieConsent />
+          <AnalyticsProvider />
         </ThemeProvider>
         <Analytics />
       </body>

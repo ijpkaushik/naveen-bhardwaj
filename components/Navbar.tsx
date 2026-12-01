@@ -98,13 +98,18 @@ const Navbar = () => {
 								"border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white",
 						)}
 					>
-						<a href={telLink()}>
+						<a href={telLink()} data-analytics-location="navbar">
 							<Phone className="h-4 w-4" />
 							Call
 						</a>
 					</Button>
 					<Button asChild size="sm" className="gap-2 bg-[#25D366] hover:bg-[#1ebe57]">
-						<a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+						<a
+							href={whatsappLink()}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-analytics-location="navbar"
+						>
 							WhatsApp
 						</a>
 					</Button>
@@ -158,7 +163,7 @@ const Navbar = () => {
 							})}
 							<div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
 								<Button asChild size="lg" variant="secondary" className="gap-2">
-									<a href={telLink()}>
+									<a href={telLink()} data-analytics-location="mobile_menu">
 										<Phone className="h-5 w-5" />
 										Call {business.phone}
 									</a>
@@ -172,6 +177,7 @@ const Navbar = () => {
 										href={whatsappLink()}
 										target="_blank"
 										rel="noopener noreferrer"
+										data-analytics-location="mobile_menu"
 									>
 										WhatsApp Now
 									</a>
