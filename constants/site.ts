@@ -2,9 +2,17 @@ export const siteUrl =
 	process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
 	"https://bhardwajaircon.com";
 
-/** Google Tag Manager container ID */
-export const gtmId =
-	process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-KCS4B9FS";
+
+export const gtmIds: string[] = (
+	process.env.NEXT_PUBLIC_GTM_ID?.trim() ||
+	"GTM-KCS4B9FS,GTM-KBK9VV77"
+)
+	.split(",")
+	.map((id) => id.trim())
+	.filter(Boolean);
+
+/** @deprecated use gtmIds — kept for older imports */
+export const gtmId = gtmIds[0] || "";
 
 /** AdSense client ID */
 export const adsenseClientId =
